@@ -11,6 +11,7 @@ import {
   FaUser,
 } from 'react-icons/fa'
 import toast from 'react-hot-toast'
+import logo from '../../assets/logo.jpeg'
 
 const navLinks = [
   { path: '/admin/dashboard', label: 'Dashboard', icon: FaHome },
@@ -43,8 +44,8 @@ const AdminLayout = ({ children }) => {
       >
         {/* Brand */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-700">
-          <Link to="/admin/dashboard" className="text-xl font-bold text-orange-400">
-             Admin
+          <Link to="/admin/dashboard" className="flex items-center">
+            <img src={logo} alt="Burger House" className="h-9 w-auto object-contain" />
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
