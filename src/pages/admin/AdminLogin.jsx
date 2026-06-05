@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { FaLock, FaEnvelope, FaEye, FaEyeSlash } from 'react-icons/fa'
-import toast from 'react-hot-toast'
 
 const AdminLogin = () => {
   const { signIn, user } = useAuth()
@@ -11,6 +10,7 @@ const AdminLogin = () => {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   // Already logged in
   if (user) {
@@ -20,17 +20,13 @@ const AdminLogin = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!email || !password) {
-      toast.error('Please fill in all fields')
-      return
-    }
+    setError('')
     setLoading(true)
     try {
       await signIn(email, password)
-      toast.success('Welcome back!')
       navigate('/admin/dashboard', { replace: true })
-    } catch (err) {
-      toast.error(err.message || 'Invalid credentials')
+    } catch {
+      setError('Invalid email or password')
     } finally {
       setLoading(false)
     }
@@ -49,6 +45,12 @@ const AdminLogin = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Error message */}
+          {error && (
+            <div className="bg-red-50 border border-red-200 text-red-600 text-sm font-medium px-4 py-3 rounded-xl text-center">
+              {error}
+            </div>
+          )}
           {/* Email */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-1">Email</label>
@@ -57,7 +59,7 @@ const AdminLogin = () => {
               <input
                 type="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => { setEmail(e.target.value); setError('') }}
                 placeholder="admin@example.com"
                 className="w-full border border-gray-200 rounded-xl pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition"
                 required
@@ -74,7 +76,7 @@ const AdminLogin = () => {
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => { setPassword(e.target.value); setError('') }}
                 placeholder="••••••••"
                 className="w-full border border-gray-200 rounded-xl pl-10 pr-12 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition"
                 required
