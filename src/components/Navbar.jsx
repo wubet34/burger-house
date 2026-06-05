@@ -1,0 +1,130 @@
+import React, { useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useLanguage } from "../context/LanguageContext";
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+  const { translate } = useLanguage();
+
+  const links = [
+    { name: translate("home"), path: "/", section: "hero" },
+    { name: translate("menu"), path: "/menu", section: "menu-preview" },
+    { name: translate("contact"), path: "/contact", section: null },
+    { name: translate("about"), path: "/about", section: null },
+  ];
+
+  const handleScrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setIsOpen(false);
+    }
+  };
+
+  const handleNavigation = (link) => {
+    setIsOpen(false);
+
+    if (
+      (link.path === "/" || link.path === "/menu") &&
+      location.pathname === "/"
+    ) {
+      if (link.section) {
+        handleScrollToSection(link.section);
+      }
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-50 bg-white shadow-md">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          <Link
+            to="/"
+            className="text-2xl font-bold text-orange-500 hover:text-orange-600 transition"
+          >
+            Burger
+          </Link>
+
+          {/* Desktop */}
+          <div className="hidden md:flex items-center gap-8">
+            <nav className="flex items-center gap-6">
+              {links.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => handleNavigation(link)}
+                  className={({ isActive }) =>
+                    isActive
+                      ? "text-orange-500 font-semibold border-b-2 border-orange-500 pb-1"
+                      : "text-gray-700 hover:text-orange-500 transition pb-1"
+                  }
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </nav>
+
+            <LanguageSwitcher />
+          </div>
+
+          {/* Mobile */}
+          <div className="flex items-center gap-3 md:hidden">
+            <LanguageSwitcher />
+
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 rounded-lg hover:bg-gray-100 transition"
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {isOpen && (
+          <nav className="md:hidden py-4 border-t border-gray-100 animate-slide-down">
+            <div className="flex flex-col gap-3">
+              {links.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => handleNavigation(link)}
+                  className={({ isActive }) =>
+                    isActive
+                      ? "text-orange-500 font-semibold bg-orange-50 px-4 py-2 rounded-lg"
+                      : "text-gray-700 hover:text-orange-500 hover:bg-orange-50 px-4 py-2 rounded-lg transition"
+                  }
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </div>
+          </nav>
+        )}
+      </div>
+
+      <style>
+        {`
+          @keyframes slide-down {
+            from {
+              opacity: 0;
+              transform: translateY(-10px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          .animate-slide-down {
+            animation: slide-down 0.2s ease-out;
+          }
+        `}
+      </style>
+    </header>
+  );
+};
+
+export default Navbar;

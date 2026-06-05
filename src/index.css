@@ -1,0 +1,9 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Love+Light&family=Outfit:wght@100..900&display=swap');
+
+@import "tailwindcss";
+
+*{
+  font-family: 'Outfit', sans-serif;
+  scroll-behavior: smooth;
+}
