@@ -45,7 +45,7 @@ const AdminLayout = ({ children }) => {
         {/* Brand */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-700">
           <Link to="/admin/dashboard" className="flex items-center">
-            <img src={logo} alt="Burger House" className="h-9 w-auto object-contain" />
+            <img src={logo} alt="Burger House" className="h-9 w-auto object-contain brightness-0 invert" />
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
