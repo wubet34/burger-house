@@ -11,7 +11,7 @@ import {
   FaUser,
 } from 'react-icons/fa'
 import toast from 'react-hot-toast'
-import logo from '../../assets/logo.jpeg'
+import logo from '../../assets/logo.png'
 
 const navLinks = [
   { path: '/admin/dashboard', label: 'Dashboard', icon: FaHome },

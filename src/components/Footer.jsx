@@ -1,5 +1,7 @@
 import React from "react";
 import { FaTiktok, FaInstagram, FaTelegramPlane, FaWhatsapp } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import logo from "../assets/logo.png";
 
 const Footer = () => {
   return (
@@ -10,9 +12,13 @@ const Footer = () => {
 
           {/* Logo & Description */}
           <div className="text-center md:text-left">
-            <h2 className="text-3xl font-bold text-orange-500">
-              Burger
-            </h2>
+            <Link to="/">
+              <img
+                src={logo}
+                alt="Burger House"
+                className="h-16 w-auto object-contain mx-auto md:mx-0"
+              />
+            </Link>
             <p className="text-gray-600 mt-3 max-w-xs mx-auto md:mx-0">
               Fresh burgers, crispy fries, and unforgettable flavors made with love.
             </p>
