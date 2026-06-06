@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { getPreviewItems } from '../lib/menuService'
+import { GiHamburger } from 'react-icons/gi'
 
 const Index = () => {
   const { translate } = useLanguage()
@@ -30,8 +31,8 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="flex flex-col-reverse lg:flex-row items-center gap-16">
             <div className="flex-1 text-center lg:text-left">
-              <span className="inline-block bg-orange-100 dark:bg-[#1c2128] text-orange-600 dark:text-[#58A6FF] px-4 py-2 rounded-full font-semibold">
-                🍔 {translate('bestBurger')}
+              <span className="inline-flex items-center gap-2 bg-orange-100 dark:bg-[#1c2128] text-orange-600 dark:text-[#58A6FF] px-4 py-2 rounded-full font-semibold">
+                <GiHamburger className="text-xl" /> {translate('bestBurger')}
               </span>
               <h1 className="text-5xl md:text-7xl font-extrabold mt-6 leading-tight text-gray-900 dark:text-[#F0F6FC]">
                 {translate('deliciousBurgers')}

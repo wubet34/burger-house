@@ -29,9 +29,9 @@ export const previewItems = [
 ];
 
 export const categories = [
-  { key: "Burgers", icon: "🍔", label: "burgers" },
-  { key: "Sides", icon: "🍟", label: "sides" },
-  { key: "Drinks", icon: "🥤", label: "drinks" }
+  { key: "Burgers", iconName: "burger", label: "burgers" },
+  { key: "Sides", iconName: "fries", label: "sides" },
+  { key: "Drinks", iconName: "drink", label: "drinks" }
 ];
 
 export const locations = [

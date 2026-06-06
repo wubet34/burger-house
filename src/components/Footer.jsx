@@ -1,5 +1,5 @@
 import React from "react";
-import { FaTiktok, FaInstagram, FaTelegramPlane, FaWhatsapp } from "react-icons/fa";
+import { FaTiktok, FaInstagram, FaTelegramPlane, FaWhatsapp, FaHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
 
@@ -50,7 +50,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="border-t border-gray-200 dark:border-[#30363D] mt-10 pt-5 text-center text-sm text-gray-600 dark:text-[#8B949E]">
           <p>© {new Date().getFullYear()} Burger House. All rights reserved.</p>
-          <p className="mt-1">Developed with ❤️ by Wubet</p>
+          <p className="mt-1 flex items-center justify-center gap-1">Developed with <FaHeart className="text-red-500" /> by Wubet</p>
         </div>
       </div>
     </footer>
