@@ -80,15 +80,15 @@ const Contact = () => {
   };
 
   return (
-    <main className="bg-gray-50 min-h-screen">
+    <main className="bg-gray-50 dark:bg-[#0D1117] min-h-screen transition-colors">
       {/* Hero Section */}
      
 
       <div className="py-16">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-800 mb-4">Contact Us</h1>
+          <h1 className="text-4xl md:text-6xl font-bold text-gray-800 dark:text-[#F0F6FC] mb-4">Contact Us</h1>
           <div className="w-24 h-1 bg-orange-500 mx-auto rounded-full"></div>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto mt-4">
+          <p className="text-xl text-gray-600 dark:text-[#8B949E] max-w-2xl mx-auto mt-4">
             We'd love to hear from you!
           </p>
         </div>
@@ -100,16 +100,16 @@ const Contact = () => {
           {/* Left Column - Contact Info & Social Media */}
           <div className="lg:col-span-1 space-y-6">
             {/* Quick Contact Card */}
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <div className="bg-white dark:bg-[#161B22] rounded-xl shadow-md p-6 transition-colors">
+              <h2 className="text-2xl font-bold text-gray-800 dark:text-[#F0F6FC] mb-4 flex items-center gap-2">
                 <IoMdCall className="text-orange-500" /> Quick Contact
               </h2>
               
               {/* Phone */}
-              <div className="mb-4 pb-4 border-b">
+              <div className="mb-4 pb-4 border-b dark:border-[#30363D]">
                 <div className="flex items-center gap-3 mb-2">
                   <FaPhone className="text-orange-500 text-xl" />
-                  <h3 className="font-semibold text-gray-800">Phone</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-[#F0F6FC]">Phone</h3>
                 </div>
                 <div className="space-y-2">
                   <button 
@@ -131,7 +131,7 @@ const Contact = () => {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <FaFacebookMessenger className="text-orange-500 text-xl" />
-                  <h3 className="font-semibold text-gray-800">Follow Us</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-[#F0F6FC]">Follow Us</h3>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {socialLinks.map((social) => (
@@ -149,8 +149,8 @@ const Contact = () => {
                 </div>
                 <div className="mt-4 space-y-2">
                   {socialLinks.map((social) => (
-                    <p key={social.name} className="text-sm text-gray-600 flex items-center gap-2">
-                      <social.icon className="text-gray-500" /> {social.name}: {social.username}
+                    <p key={social.name} className="text-sm text-gray-600 dark:text-[#8B949E] flex items-center gap-2">
+                      <social.icon className="text-gray-500 dark:text-[#8B949E]" /> {social.name}: {social.username}
                     </p>
                   ))}
                 </div>
@@ -158,11 +158,11 @@ const Contact = () => {
             </div>
 
             {/* WhatsApp Order Card */}
-            <div className="bg-green-50 rounded-xl shadow-md p-6 border border-green-200">
+            <div className="bg-green-50 dark:bg-[#161B22] rounded-xl shadow-md p-6 border border-green-200 dark:border-[#30363D]">
               <div className="text-center">
                 <FaWhatsapp className="text-5xl text-green-500 mx-auto mb-3" />
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Order on WhatsApp</h3>
-                <p className="text-gray-600 mb-4">Quick & Easy ordering via WhatsApp</p>
+                <h3 className="text-xl font-bold text-gray-800 dark:text-[#F0F6FC] mb-2">Order on WhatsApp</h3>
+                <p className="text-gray-600 dark:text-[#8B949E] mb-4">Quick & Easy ordering via WhatsApp</p>
                 <button
                   onClick={handleWhatsApp}
                   className="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-semibold w-full flex items-center justify-center gap-2"
@@ -176,19 +176,19 @@ const Contact = () => {
           {/* Right Column - Location Maps */}
           <div className="lg:col-span-2 space-y-8">
             {locations.map((location) => (
-              <div key={location.id} className="bg-white rounded-xl shadow-md overflow-hidden">
+              <div key={location.id} className="bg-white dark:bg-[#161B22] rounded-xl shadow-md overflow-hidden transition-colors">
                 <div className="p-6">
                   <div className="flex justify-between items-start mb-4 flex-wrap gap-4">
                     <div>
-                      <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                      <h2 className="text-2xl font-bold text-gray-800 dark:text-[#F0F6FC] flex items-center gap-2">
                         <HiLocationMarker className="text-orange-500" /> {location.name}
                       </h2>
-                      <p className="text-gray-600 mt-1 flex items-center gap-2">
+                      <p className="text-gray-600 dark:text-[#8B949E] mt-1 flex items-center gap-2">
                         <MdLocationOn className="text-gray-400" /> {location.address}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-gray-500 flex items-center gap-1">
+                      <p className="text-sm text-gray-500 dark:text-[#8B949E] flex items-center gap-1">
                         <BiTime /> {location.workingHours}
                       </p>
                       <p className="text-sm text-orange-600 mt-1 flex items-center gap-1 justify-end">
@@ -225,22 +225,22 @@ const Contact = () => {
             ))}
 
             {/* Business Hours */}
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <div className="bg-white dark:bg-[#161B22] rounded-xl shadow-md p-6 transition-colors">
+              <h3 className="text-xl font-bold text-gray-800 dark:text-[#F0F6FC] mb-4 flex items-center gap-2">
                 <FaClock className="text-orange-500" /> Business Hours
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <p className="font-semibold text-gray-700 flex items-center gap-2">
+                  <p className="font-semibold text-gray-700 dark:text-[#F0F6FC] flex items-center gap-2">
                     <HiLocationMarker className="text-orange-500" /> Addis Sefer
                   </p>
-                  <p className="text-gray-600">Monday - Sunday: 11:00 AM - 10:00 PM</p>
+                  <p className="text-gray-600 dark:text-[#8B949E]">Monday - Sunday: 11:00 AM - 10:00 PM</p>
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-700 flex items-center gap-2">
+                  <p className="font-semibold text-gray-700 dark:text-[#F0F6FC] flex items-center gap-2">
                     <HiLocationMarker className="text-orange-500" /> Bole Bulbula
                   </p>
-                  <p className="text-gray-600">Monday - Sunday: 11:00 AM - 11:00 PM</p>
+                  <p className="text-gray-600 dark:text-[#8B949E]">Monday - Sunday: 11:00 AM - 11:00 PM</p>
                 </div>
               </div>
             </div>

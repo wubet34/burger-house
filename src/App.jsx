@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
 import { AuthProvider } from './context/AuthContext'
+import { ThemeProvider } from './context/ThemeContext'
 import ProtectedRoute from './components/admin/ProtectedRoute'
 
 import Index from './pages/Index'
@@ -45,8 +46,9 @@ const PublicLayout = ({ children }) => (
 
 const App = () => {
   return (
-    <AuthProvider>
-      <LanguageProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <LanguageProvider>
         <ScrollToTop />
         <Routes>
           {/* Public routes */}
@@ -76,6 +78,7 @@ const App = () => {
         </Routes>
       </LanguageProvider>
     </AuthProvider>
+    </ThemeProvider>
   )
 }
 

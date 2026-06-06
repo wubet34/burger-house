@@ -3,7 +3,37 @@
 
 @import "tailwindcss";
 
-*{
+@variant dark (&:where(.dark, .dark *));
+
+/* GitHub-style dark mode palette */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f8fa;
+  --bg-card: #ffffff;
+  --border: #d0d7de;
+  --text-primary: #1f2328;
+  --text-secondary: #636c76;
+  --accent: #0969da;
+}
+
+.dark {
+  --bg-primary: #0D1117;
+  --bg-secondary: #161B22;
+  --bg-card: #161B22;
+  --border: #30363D;
+  --text-primary: #F0F6FC;
+  --text-secondary: #8B949E;
+  --accent: #58A6FF;
+}
+
+* {
   font-family: 'Outfit', sans-serif;
   scroll-behavior: smooth;
+}
+
+/* Apply base dark colors */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.2s, color 0.2s;
 }
